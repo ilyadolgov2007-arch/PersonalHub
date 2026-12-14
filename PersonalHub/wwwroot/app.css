@@ -1,7 +1,7 @@
 body {
     background-color: #0A0A0A;
     color: #FFFFFF;
-    font-family: Arial, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     text-align: center;
     margin: 0;
 }
@@ -64,6 +64,37 @@ a {
     .profile-card .avatar:hover {
         transform: scale(1.05);
     }
+
+@media(max-width: 480px) {
+    .profile-card {
+        margin: 24px 16px;
+        padding: 20px;
+        border-radius: 16px;
+        width: calc(100% - 32px);
+        box-sizing: border-box;
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 17px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .social-links {
+        gap: 14px;
+    }
+}
 
 h1:focus {
     outline: none;
