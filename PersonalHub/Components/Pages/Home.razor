@@ -1,0 +1,44 @@
+﻿@page "/"
+
+<PageTitle>PersonalHub</PageTitle>
+
+<p>@GetGreeting()</p>
+<h1>@name</h1>
+<h2>@profession</h2>
+<p>Возраст: @age лет</p>
+<p>@description</p>
+<a href="@githubUrl" target="_blank">Мой GitHub</a>
+<a href="@telegramUrl" target="_blank">Telegram</a>
+<a href="@steamUrl" target="_blank">Steam</a>
+
+@code {
+    private string name = "Илья";
+    private int age = 19;
+    private string profession = "Начинающий .NET-разработчик";
+    private string description = "Изучаю C# и ASP.NET Core";
+    private string githubUrl = "https://github.com/ilyadolgov2007-arch";
+    private string telegramUrl = "https://t.me/Wgqqgrt";
+    private string steamUrl = "https://steamcommunity.com/profiles/76561199219009194/";
+
+    private string GetGreeting()
+    {
+        int hour = DateTime.Now.Hour;
+
+        if (hour >= 6 && hour < 12)
+        {
+            return "Доброе утро!";
+        }
+        else if (hour >= 12 && hour < 18)
+        {
+            return "Добрый день!";
+        }
+        else if (hour >= 18)
+        {
+            return "Добрый вечер!";
+        }
+        else
+        {
+            return "Доброй ночи!";
+        }
+    }
+}
