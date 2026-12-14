@@ -3,7 +3,7 @@
 <PageTitle>PersonalHub</PageTitle>
 
 <div class="profile-card">
-    <img class="avatar" src="/images/avatar.jpg" alt="Аватар Ильи"/>
+    <img class="avatar" src="/images/avatar.jpg" alt="Аватар Ильи" />
     <p>@GetGreeting()</p>
     <h1>@name</h1>
     <h2>@profession</h2>
@@ -14,6 +14,7 @@
         <a href="@telegramUrl" target="_blank">Telegram</a>
         <a href="@steamUrl" target="_blank">Steam</a>
     </div>
+    <MusicWidget CurrentTrack="currentTrack"/>
 </div>
 @code {
     private string name = "Илья";
@@ -23,6 +24,8 @@
     private string githubUrl = "https://github.com/ilyadolgov2007-arch";
     private string telegramUrl = "https://t.me/Wgqqgrt";
     private string steamUrl = "https://steamcommunity.com/profiles/76561199219009194/";
+
+    private Track currentTrack = new Track("10 дней", "AMIRCLUB", "Heart", TimeSpan.FromSeconds(200));
 
     private string GetGreeting()
     {

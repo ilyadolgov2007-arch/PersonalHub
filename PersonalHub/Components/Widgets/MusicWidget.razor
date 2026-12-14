@@ -1,0 +1,10 @@
+﻿<h3>Сейчас слушаю</h3>
+    <p>@CurrentTrack.Title</p>
+    <p>@CurrentTrack.Artist</p>
+    <p>@CurrentTrack.Album</p>
+<p>@CurrentTrack.Duration.ToString(@"m\:ss")</p>
+
+@code {
+    [Parameter, EditorRequired]
+    public Track CurrentTrack { get; set; } = default!;
+}
