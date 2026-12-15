@@ -1,4 +1,6 @@
 ﻿@page "/"
+@inject MusicService MusicService
+@attribute [StreamRendering]
 
 <PageTitle>PersonalHub</PageTitle>
 
@@ -14,7 +16,14 @@
         <a href="@telegramUrl" target="_blank">Telegram</a>
         <a href="@steamUrl" target="_blank">Steam</a>
     </div>
-    <MusicWidget CurrentTrack="currentTrack"/>
+    @if (currentTrack == null)
+    {
+        <p>Загрузка музыки</p>
+    }
+    else
+    {
+        <MusicWidget CurrentTrack="currentTrack" />
+    }
 </div>
 @code {
     private string name = "Илья";
@@ -25,7 +34,12 @@
     private string telegramUrl = "https://t.me/Wgqqgrt";
     private string steamUrl = "https://steamcommunity.com/profiles/76561199219009194/";
 
-    private Track currentTrack = new Track("10 дней", "AMIRCLUB", "Heart", TimeSpan.FromSeconds(200));
+    private Track? currentTrack;
+
+    protected override async Task OnInitializedAsync()
+    {
+        currentTrack = await MusicService.GetCurrentTrackAsync();
+    }
 
     private string GetGreeting()
     {

@@ -7,4 +7,12 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\images\covers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YandexMusic.Ynison" Version="0.7.0" />
+  </ItemGroup>
+
 </Project>

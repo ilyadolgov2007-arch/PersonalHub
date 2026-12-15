@@ -1,4 +1,5 @@
 using PersonalHub.Components;
+using PersonalHub.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddScoped<MusicService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
