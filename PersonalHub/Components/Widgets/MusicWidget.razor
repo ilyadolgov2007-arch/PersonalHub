@@ -1,7 +1,12 @@
 ﻿<h3>Сейчас слушаю</h3>
-    <p>@CurrentTrack.Title</p>
-    <p>@CurrentTrack.Artist</p>
-    <p>@CurrentTrack.Album</p>
+
+@if (!string.IsNullOrWhiteSpace(CurrentTrack.CoverUrl))
+{
+    <img src="@CurrentTrack.CoverUrl" alt="Обложка трека" />
+}
+
+<p>@CurrentTrack.Title</p>
+<p>@CurrentTrack.Artist</p>
 <p>@CurrentTrack.Duration.ToString(@"m\:ss")</p>
 
 @code {

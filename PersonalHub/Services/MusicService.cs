@@ -1,4 +1,5 @@
 ﻿using PersonalHub.Models;
+using YandexMusic;
 
 namespace PersonalHub.Services
 {
@@ -6,11 +7,32 @@ namespace PersonalHub.Services
     {
         public async Task<Track> GetCurrentTrackAsync()
         {
-            await Task.Delay(2000);
+            await using var client = new YandexMusicClient();
 
-            Track currentTrack = new Track("10 дней", "AMIRCLUB", "Heart", TimeSpan.FromSeconds(200));
+            var song = await client.Tracks.GetAsync("150398673");
 
-            return currentTrack;
+            if (song != null)
+            {
+                var names = song.Artists.Select(artist => artist.Name);
+                string artists = string.Join(", ", names);
+
+                Track currentTrack = new Track(
+                    song.Title,
+                    artists,
+                    TimeSpan.FromMilliseconds(song.DurationMs)
+                );
+
+                if (!string.IsNullOrWhiteSpace(song.CoverUri))
+                {
+                    currentTrack.CoverUrl = $"https://{song.CoverUri.Replace("%%", "200x200")}";
+                }
+
+                return currentTrack;
+            }
+
+            Track fallbackTrack = new Track("10 дней", "AMIRCLUB", TimeSpan.FromSeconds(200));
+
+            return fallbackTrack;
         }
     }
 }
