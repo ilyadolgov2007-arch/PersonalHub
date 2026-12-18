@@ -1,6 +1,13 @@
 ﻿<div class="music-widget">
     <div class="music-header">
         <h3>Сейчас слушаю</h3>
+        <div class="equalizer" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
     </div>
     <div class="music-content">
         @if (!string.IsNullOrWhiteSpace(CurrentTrack.CoverUrl))
