@@ -15,6 +15,7 @@ namespace PersonalHub.Services
             {
                 var names = song.Artists.Select(artist => artist.Name);
                 string artists = string.Join(", ", names);
+                string trackUrl = $"https://music.yandex.ru/track/{song.Id}";
 
                 Track currentTrack = new Track(
                     song.Title,
@@ -26,6 +27,8 @@ namespace PersonalHub.Services
                 {
                     currentTrack.CoverUrl = $"https://{song.CoverUri.Replace("%%", "200x200")}";
                 }
+                
+                currentTrack.TrackUrl = trackUrl;
 
                 return currentTrack;
             }

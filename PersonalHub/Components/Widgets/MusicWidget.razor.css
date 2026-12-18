@@ -1,2 +1,63 @@
-﻿body {
+﻿.music-widget {
+    background-color: #1C1C1C;
+    border: 1px solid #2A2A2A;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 28px;
+    text-align: left;
+}
+
+.music-header {
+    margin-bottom: 16px;
+}
+
+    .music-header h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #A1A1AA;
+    }
+
+.music-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.music-cover {
+    width: 85px;
+    height: 85px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+    .music-cover:hover {
+        transform: scale(1.05)
+    }
+
+.music-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.music-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.music-artist {
+    font-size: 14px;
+    color: #A1A1AA;
+    margin: 6px 0;
+}
+
+.music-duration {
+    font-size: 13px;
+    color: #A1A1AA;
+    margin: 0;
 }
